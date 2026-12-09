@@ -1,167 +1,176 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beast Brawl – Chính sách quyền riêng tư / Privacy Policy</title>
+<title>Beast Brawl – Privacy Policy &amp; Terms</title>
+<meta name="title-en" content="Beast Brawl – Privacy Policy & Terms">
+<meta name="title-vi" content="Beast Brawl – Quyền riêng tư & Điều khoản">
+<meta name="theme-color" content="#0a1428">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="lang.js"></script>
 <style>
-  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; color: #1e2328; background: #f6f4ef; margin: 0; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; background: #fff; }
-  h1 { font-size: 1.7em; margin: 0 0 4px; color: #0a1428; }
-  h2 { font-size: 1.2em; margin-top: 2em; color: #785a28; border-bottom: 1px solid #e5dcc8; padding-bottom: 4px; }
-  h3 { font-size: 1.02em; margin-bottom: 4px; }
-  .meta { color: #6b6658; font-size: 0.92em; }
-  .lang { margin: 16px 0 8px; font-size: 0.95em; }
-  .lang a { color: #785a28; }
-  table { border-collapse: collapse; width: 100%; font-size: 0.94em; }
-  th, td { border: 1px solid #e5dcc8; padding: 6px 8px; text-align: left; vertical-align: top; }
-  th { background: #faf6ec; }
-  hr { border: 0; border-top: 2px solid #c8aa6e; margin: 48px 0; }
+  .head {
+    position: relative; padding: 110px 16px 46px; text-align: center; overflow: hidden;
+    background: url(img/map_icebridge.webp) center / cover no-repeat;
+  }
+  .head::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 20, 40, 0.7), var(--navy)); }
+  .head > * { position: relative; }
+  .head .meta { color: var(--muted); font-size: 0.9em; margin: 0; }
+
+  /* tóm tắt nhanh */
+  .glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: -10px 0 34px; }
+  .chip {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .chip .ic { font-size: 1.5em; line-height: 1.1; }
+  .chip b { display: block; color: var(--gold-hi); }
+  .chip span.d { color: var(--muted); font-size: 0.9em; }
+
+  /* các mục */
+  .doc { max-width: 780px; margin: 0 auto; padding: 0 16px 70px; }
+  .sec {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 22px; margin-bottom: 14px;
+  }
+  .sec h2 { margin: 0 0 8px; font-size: 1.1em; color: var(--gold-hi); display: flex; gap: 10px; align-items: center; }
+  .sec h2 i { font-style: normal; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--gold); color: var(--navy); font-size: 0.85em; font-weight: 900; flex: none; }
+  .sec p, .sec li { color: var(--text); font-size: 0.96em; }
+  .sec p { margin: 6px 0; }
+  .sec ul { margin: 6px 0; padding-left: 20px; }
+  .sec li { margin: 4px 0; }
+  .sec strong { color: var(--gold-hi); }
+  .sec .muted { color: var(--muted); font-size: 0.88em; }
+  .back { display: inline-block; margin-top: 10px; }
 </style>
 </head>
 <body>
-<main>
 
-<p class="lang"><a href="#vi">Tiếng Việt</a> · <a href="#en">English</a></p>
+<header class="top">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="">Beast Brawl</a>
+  <nav>
+    <a href="index.html"><span lang="en">Home</span><span lang="vi">Trang chủ</span></a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button>
+    </div>
+  </nav>
+</header>
 
-<!-- ============================== TIẾNG VIỆT ============================== -->
-<section id="vi" lang="vi">
-<h1>Chính sách quyền riêng tư – Beast Brawl</h1>
-<p class="meta">Có hiệu lực từ ngày 08/12/2026</p>
+<div class="head">
+  <p class="kicker"><span lang="en">Legal</span><span lang="vi">Pháp lý</span></p>
+  <h1 class="title"><span lang="en">Privacy Policy &amp; Terms</span><span lang="vi">Quyền riêng tư &amp; Điều khoản</span></h1>
+  <p class="meta"><span lang="en">Effective December 9, 2026</span><span lang="vi">Có hiệu lực từ 09/12/2026</span></p>
+</div>
 
-<p>Beast Brawl (“trò chơi”, “chúng tôi”) là trò chơi đối kháng trên Android và iOS do <strong>Phạm Đoan Khang</strong> phát triển. Chính sách này cho biết trò chơi thu thập dữ liệu gì, dùng để làm gì và bạn có những lựa chọn nào.</p>
+<main class="doc">
 
-<h2>1. Dữ liệu chúng tôi xử lý</h2>
+  <!-- tóm tắt -->
+  <div class="glance">
+    <div class="chip"><div class="ic">👤</div><div><b><span lang="en">No sign-up</span><span lang="vi">Không cần đăng ký</span></b><span class="d"><span lang="en">Play as Guest. No email or real name.</span><span lang="vi">Chơi bằng Khách, không cần email hay tên thật.</span></span></div></div>
+    <div class="chip"><div class="ic">📱</div><div><b><span lang="en">Saved on your device</span><span lang="vi">Lưu trên máy bạn</span></b><span class="d"><span lang="en">Progress and settings stay on your phone.</span><span lang="vi">Tiến trình, cài đặt nằm trên điện thoại.</span></span></div></div>
+    <div class="chip"><div class="ic">📺</div><div><b><span lang="en">Ads by Google</span><span lang="vi">Quảng cáo Google</span></b><span class="d"><span lang="en">AdMob ads, never during a match.</span><span lang="vi">AdMob, không bao giờ trong trận.</span></span></div></div>
+    <div class="chip"><div class="ic">🔒</div><div><b><span lang="en">We don't sell data</span><span lang="vi">Không bán dữ liệu</span></b><span class="d"><span lang="en">Shared only with Google, as below.</span><span lang="vi">Chỉ chia sẻ với Google như bên dưới.</span></span></div></div>
+  </div>
 
-<h3>a) Dữ liệu lưu trên máy của bạn</h3>
-<p>Tên trong game, tiến trình (tướng đã mở, xu, cấp, trang bị), danh sách bạn bè và cài đặt (âm thanh, đồ hoạ) được lưu <strong>trên chính máy của bạn</strong>. Bạn chơi bằng tài khoản Khách: chúng tôi không yêu cầu email, số điện thoại hay tên thật. Gỡ trò chơi sẽ xoá các dữ liệu này.</p>
+  <!-- ===== Tiếng Việt ===== -->
+  <div lang="vi">
+    <div class="sec">
+      <h2><i>1</i>Dữ liệu trò chơi dùng</h2>
+      <ul>
+        <li><strong>Trên máy bạn:</strong> tên trong game, tướng, xu, bạn bè, cài đặt. Gỡ game là xoá hết.</li>
+        <li><strong>Khi chơi trực tuyến:</strong> tên trong game, tướng đang chọn, thao tác trong trận và một mã ngẫu nhiên do game tạo. Máy chủ chỉ giữ lâu dài <strong>điểm xếp hạng</strong>.</li>
+        <li><strong>Quảng cáo (Google AdMob):</strong> mã quảng cáo của máy (iOS chỉ khi bạn cho phép), IP, loại máy, lượt xem và bấm quảng cáo.</li>
+        <li><strong>Thống kê (Firebase Analytics):</strong> sự kiện trong game (trận, tướng, bản đồ), loại máy, phiên bản, quốc gia. Không gửi tên của bạn.</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <h2><i>2</i>Dùng để làm gì</h2>
+      <p>Lưu tiến trình, ghép và chạy trận, bạn bè, xếp hạng, hiện quảng cáo và tặng xu khi xem xong, cải thiện cân bằng game. Dữ liệu chỉ chia sẻ với Google (<a href="https://policies.google.com/technologies/partner-sites">AdMob</a>, <a href="https://firebase.google.com/support/privacy">Firebase</a>) hoặc khi pháp luật yêu cầu.</p>
+    </div>
+    <div class="sec">
+      <h2><i>3</i>Lựa chọn của bạn</h2>
+      <ul>
+        <li><strong>iOS:</strong> Cài đặt → Quyền riêng tư &amp; Bảo mật → Theo dõi.</li>
+        <li><strong>Android:</strong> Cài đặt → Google → Quảng cáo để đặt lại hoặc xoá mã quảng cáo.</li>
+        <li><strong>Châu Âu, Anh, Thuỵ Sĩ:</strong> game hỏi đồng ý trước khi cá nhân hoá quảng cáo; đổi lại bằng nút <em>Riêng tư</em> trong Cài đặt.</li>
+        <li>Quảng cáo có thưởng luôn là tuỳ chọn. Muốn xoá dữ liệu: dùng “Đặt lại dữ liệu” trong Cài đặt, gỡ game, hoặc email cho chúng tôi để xoá điểm xếp hạng.</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <h2><i>4</i>Lưu giữ, trẻ em, quyền của bạn</h2>
+      <p>Dữ liệu trên máy còn tới khi bạn gỡ game hoặc đặt lại. Điểm xếp hạng giữ tới khi bạn yêu cầu xoá. Google lưu dữ liệu quảng cáo, thống kê theo chính sách của Google.</p>
+      <p>Game dành cho người từ <strong>13 tuổi</strong>; chúng tôi không cố ý thu thập dữ liệu trẻ dưới 13 tuổi.</p>
+      <p>Theo GDPR hoặc Nghị định 13/2023/NĐ-CP, bạn có quyền xem, sửa, xoá dữ liệu và rút lại đồng ý. Gửi email kèm tên trong game, chúng tôi trả lời trong 30 ngày.</p>
+    </div>
+    <div class="sec">
+      <h2><i>5</i>Điều khoản sử dụng</h2>
+      <ul>
+        <li>Chơi công bằng: không gian lận, hack, lợi dụng lỗi hay quấy rối người chơi khác. Vi phạm có thể bị xoá điểm xếp hạng hoặc chặn chơi trực tuyến.</li>
+        <li>Xu và tướng trong game là vật phẩm ảo, không có giá trị tiền thật và không đổi ra tiền.</li>
+        <li>Game được cung cấp “nguyên trạng”; chúng tôi có thể cập nhật, thay đổi hoặc ngừng tính năng bất cứ lúc nào.</li>
+        <li>Hình ảnh, âm thanh, tên “Beast Brawl / Bách Thú Loạn Đấu” thuộc về nhà phát triển.</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <h2><i>6</i>Liên hệ &amp; thay đổi</h2>
+      <p>Phạm Đoan Khang · <a href="mailto:khangpdk2000@gmail.com">khangpdk2000@gmail.com</a></p>
+      <p class="muted">Khi game thêm tính năng mới (đăng nhập Google/Apple, mua trong ứng dụng), trang này và ngày hiệu lực sẽ được cập nhật.</p>
+    </div>
+  </div>
 
-<h3>b) Khi chơi trực tuyến</h3>
-<p>Khi bạn vào trận hoặc dùng tính năng bạn bè, trò chơi gửi tới máy chủ của chúng tôi:</p>
-<ul>
-  <li>tên trong game và tướng bạn chọn;</li>
-  <li>một mã ngẫu nhiên do trò chơi tạo trên máy (không phải mã quảng cáo hay số máy), để nhận ra bạn trong danh sách bạn bè và giữ điểm xếp hạng;</li>
-  <li>thao tác trong trận (di chuyển, dùng chiêu) để chạy trận đấu.</li>
-</ul>
-<p>Máy chủ chỉ lưu lâu dài <strong>điểm xếp hạng</strong> gắn với mã ngẫu nhiên nói trên. Các dữ liệu khác chỉ dùng trong lúc bạn đang kết nối.</p>
+  <!-- ===== English ===== -->
+  <div lang="en">
+    <div class="sec">
+      <h2><i>1</i>Data the game uses</h2>
+      <ul>
+        <li><strong>On your device:</strong> in-game name, heroes, coins, friends, settings. Uninstalling deletes it all.</li>
+        <li><strong>When playing online:</strong> in-game name, chosen hero, match inputs and a random ID created by the game. The server only keeps your <strong>rank points</strong>.</li>
+        <li><strong>Ads (Google AdMob):</strong> device advertising ID (on iOS only if you allow it), IP, device model, ad views and clicks.</li>
+        <li><strong>Analytics (Firebase Analytics):</strong> in-game events (matches, heroes, maps), device model, game version, country. Your name is never sent.</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <h2><i>2</i>Why we use it</h2>
+      <p>To save progress, run matchmaking and matches, friends and rankings, show ads and grant coins for rewarded ads, and improve game balance. Data is shared only with Google (<a href="https://policies.google.com/technologies/partner-sites">AdMob</a>, <a href="https://firebase.google.com/support/privacy">Firebase</a>) or when required by law.</p>
+    </div>
+    <div class="sec">
+      <h2><i>3</i>Your choices</h2>
+      <ul>
+        <li><strong>iOS:</strong> Settings → Privacy &amp; Security → Tracking.</li>
+        <li><strong>Android:</strong> Settings → Google → Ads to reset or delete your advertising ID.</li>
+        <li><strong>EEA, UK, Switzerland:</strong> the game asks for consent before personalising ads; change it with the <em>Privacy</em> button in Settings.</li>
+        <li>Rewarded ads are always optional. To delete data: use “Reset data” in Settings, uninstall, or email us to delete your rank points.</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <h2><i>4</i>Retention, children, your rights</h2>
+      <p>On-device data stays until you uninstall or reset. Rank points are kept until you ask us to delete them. Google keeps ad and analytics data under Google’s policies.</p>
+      <p>The game is for users aged <strong>13+</strong>; we do not knowingly collect data from children under 13.</p>
+      <p>Under laws such as the GDPR or Vietnam’s Decree 13/2023/ND-CP, you can access, correct or delete your data and withdraw consent. Email us with your in-game name; we reply within 30 days.</p>
+    </div>
+    <div class="sec">
+      <h2><i>5</i>Terms of use</h2>
+      <ul>
+        <li>Play fair: no cheating, hacking, exploiting bugs or harassing other players. Violations may lead to rank resets or online bans.</li>
+        <li>Coins and heroes are virtual items with no real-money value and cannot be exchanged for cash.</li>
+        <li>The game is provided “as is”; we may update, change or remove features at any time.</li>
+        <li>Art, sound and the name “Beast Brawl / Bách Thú Loạn Đấu” belong to the developer.</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <h2><i>6</i>Contact &amp; changes</h2>
+      <p>Pham Doan Khang · <a href="mailto:khangpdk2000@gmail.com">khangpdk2000@gmail.com</a></p>
+      <p class="muted">When the game adds new features (Google/Apple sign-in, in-app purchases), this page and its effective date will be updated.</p>
+    </div>
+  </div>
 
-<h3>c) Quảng cáo – Google AdMob</h3>
-<p>Trò chơi hiển thị quảng cáo của Google AdMob (quảng cáo có thưởng do bạn tự chọn xem, và quảng cáo toàn màn hình giữa các trận). Không có quảng cáo trong trận đấu. AdMob có thể thu thập:</p>
-<ul>
-  <li>mã quảng cáo của thiết bị (Android Advertising ID; trên iOS là IDFA, chỉ khi bạn cho phép);</li>
-  <li>địa chỉ IP, loại máy, hệ điều hành, ngôn ngữ, vị trí ước lượng theo IP;</li>
-  <li>lượt xem và lượt bấm quảng cáo.</li>
-</ul>
-<p>Quảng cáo chỉ được cá nhân hoá khi bạn đồng ý (với người dùng ở châu Âu, Anh, Thuỵ Sĩ và các nơi luật yêu cầu) hoặc khi bạn cho phép theo dõi trên iOS. Nếu không, bạn vẫn thấy quảng cáo nhưng không cá nhân hoá. Xem cách Google dùng dữ liệu: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
-
-<h3>d) Thống kê – Google Firebase Analytics</h3>
-<p>Để biết trò chơi được chơi thế nào và sửa lỗi cân bằng, chúng tôi dùng Firebase Analytics. Dữ liệu gồm: sự kiện trong game (bắt đầu, kết thúc, rời trận; tướng, chế độ, bản đồ; xem quảng cáo; mở khoá tướng), mã cài đặt ứng dụng do Firebase tạo, loại máy, hệ điều hành, phiên bản trò chơi, quốc gia ước lượng theo IP. Chúng tôi <strong>không</strong> gửi tên trong game hay thông tin cá nhân nào vào thống kê. Xem: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
-
-<h2>2. Mục đích sử dụng</h2>
-<table>
-  <tr><th>Dữ liệu</th><th>Dùng để</th></tr>
-  <tr><td>Tiến trình, cài đặt trên máy</td><td>Lưu việc chơi của bạn</td></tr>
-  <tr><td>Tên, mã ngẫu nhiên, thao tác trong trận</td><td>Ghép trận, chạy trận, bạn bè, xếp hạng</td></tr>
-  <tr><td>Dữ liệu quảng cáo</td><td>Hiển thị quảng cáo, tặng xu khi xem xong, đo hiệu quả và chống gian lận quảng cáo</td></tr>
-  <tr><td>Dữ liệu thống kê</td><td>Hiểu cách người chơi dùng trò chơi, cải thiện cân bằng và tính năng</td></tr>
-</table>
-<p>Chúng tôi <strong>không bán</strong> dữ liệu của bạn. Dữ liệu chỉ được chia sẻ với Google (AdMob, Firebase) như mô tả ở trên, hoặc khi pháp luật yêu cầu.</p>
-
-<h2>3. Lựa chọn của bạn</h2>
-<ul>
-  <li><strong>iOS:</strong> trò chơi hỏi quyền theo dõi một lần. Bạn có thể đổi bất cứ lúc nào tại Cài đặt → Quyền riêng tư &amp; Bảo mật → Theo dõi.</li>
-  <li><strong>Android:</strong> bạn có thể đặt lại hoặc xoá mã quảng cáo tại Cài đặt → Quyền riêng tư (hoặc Google) → Quảng cáo.</li>
-  <li><strong>Châu Âu, Anh, Thuỵ Sĩ:</strong> trò chơi hỏi bạn đồng ý trước khi cá nhân hoá quảng cáo. Bạn đổi lựa chọn bằng nút <em>Riêng tư</em> trong Cài đặt của trò chơi.</li>
-  <li>Quảng cáo có thưởng luôn là tuỳ chọn: bạn không cần xem để chơi.</li>
-  <li>Gỡ trò chơi để xoá dữ liệu trên máy. Muốn xoá điểm xếp hạng trên máy chủ, hãy liên hệ chúng tôi (mục 7).</li>
-</ul>
-
-<h2>4. Thời gian lưu giữ</h2>
-<p>Dữ liệu trên máy tồn tại tới khi bạn gỡ trò chơi hoặc dùng nút “Đặt lại dữ liệu” trong Cài đặt. Điểm xếp hạng được giữ khi trò chơi còn hoạt động hoặc tới khi bạn yêu cầu xoá. Dữ liệu thống kê và quảng cáo được Google lưu theo thời hạn trong chính sách của Google.</p>
-
-<h2>5. Trẻ em</h2>
-<p>Trò chơi dành cho người từ <strong>13 tuổi</strong> trở lên và không hướng tới trẻ em dưới 13 tuổi. Chúng tôi không cố ý thu thập dữ liệu của trẻ dưới 13 tuổi. Nếu bạn biết một trẻ dưới 13 tuổi đã gửi dữ liệu cho chúng tôi, hãy liên hệ để chúng tôi xoá.</p>
-
-<h2>6. Quyền của bạn</h2>
-<p>Tuỳ nơi bạn sống (ví dụ theo GDPR ở châu Âu, hoặc Nghị định 13/2023/NĐ-CP ở Việt Nam), bạn có quyền yêu cầu xem, sửa, xoá dữ liệu, rút lại sự đồng ý hoặc phản đối việc xử lý. Gửi yêu cầu theo mục 7, kèm tên trong game. Chúng tôi trả lời trong vòng 30 ngày.</p>
-
-<h2>7. Liên hệ</h2>
-<p>Phạm Đoan Khang<br>Email: <a href="mailto:khangpdk2000@gmail.com">khangpdk2000@gmail.com</a></p>
-
-<h2>8. Thay đổi chính sách</h2>
-<p>Khi trò chơi thêm tính năng (ví dụ đăng nhập Google/Apple hoặc mua trong ứng dụng), chúng tôi sẽ cập nhật trang này và ngày hiệu lực ở đầu trang.</p>
-</section>
-
-<hr>
-
-<!-- ============================== ENGLISH ============================== -->
-<section id="en" lang="en">
-<h1>Privacy Policy – Beast Brawl</h1>
-<p class="meta">Effective December 8, 2026</p>
-
-<p>Beast Brawl (“the game”, “we”) is a brawler game for Android and iOS developed by <strong>Pham Doan Khang</strong>. This policy explains what data the game collects, why, and the choices you have.</p>
-
-<h2>1. Data we process</h2>
-
-<h3>a) Data stored on your device</h3>
-<p>Your in-game name, progress (unlocked heroes, coins, levels, gear), friends list and settings (sound, graphics) are stored <strong>on your own device</strong>. You play as a Guest: we do not ask for your email, phone number or real name. Uninstalling the game deletes this data.</p>
-
-<h3>b) When you play online</h3>
-<p>When you join a match or use friends features, the game sends to our server:</p>
-<ul>
-  <li>your in-game name and chosen hero;</li>
-  <li>a random identifier created by the game on your device (not your advertising ID or device serial), used to recognise you in friends lists and to keep your rank points;</li>
-  <li>your in-match inputs (movement, skills) to run the match.</li>
-</ul>
-<p>The server only keeps your <strong>rank points</strong>, linked to that random identifier. Everything else is used only while you are connected.</p>
-
-<h3>c) Advertising – Google AdMob</h3>
-<p>The game shows Google AdMob ads (rewarded ads that you choose to watch, and full-screen ads between matches). There are no ads during matches. AdMob may collect:</p>
-<ul>
-  <li>your device advertising identifier (Android Advertising ID; on iOS the IDFA, only if you allow tracking);</li>
-  <li>IP address, device model, operating system, language, approximate location derived from IP;</li>
-  <li>ad views and clicks.</li>
-</ul>
-<p>Ads are personalised only if you consent (for users in the EEA, UK, Switzerland and other places where the law requires it) or allow tracking on iOS. Otherwise you still see ads, but they are not personalised. How Google uses data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
-
-<h3>d) Analytics – Google Firebase Analytics</h3>
-<p>To understand how the game is played and to fix balance issues, we use Firebase Analytics. This covers in-game events (match start, end and quit; hero, mode, map; ad views; hero unlocks), an app instance ID generated by Firebase, device model, operating system, game version and country derived from IP. We do <strong>not</strong> send your in-game name or any personal information to analytics. See: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
-
-<h2>2. How we use data</h2>
-<table>
-  <tr><th>Data</th><th>Used to</th></tr>
-  <tr><td>Progress and settings on device</td><td>Save your game</td></tr>
-  <tr><td>Name, random identifier, match inputs</td><td>Matchmaking, running matches, friends, rankings</td></tr>
-  <tr><td>Advertising data</td><td>Show ads, grant coins after a rewarded ad, measure ads and prevent ad fraud</td></tr>
-  <tr><td>Analytics data</td><td>Understand how the game is used, improve balance and features</td></tr>
-</table>
-<p>We do <strong>not sell</strong> your data. Data is shared only with Google (AdMob, Firebase) as described above, or when required by law.</p>
-
-<h2>3. Your choices</h2>
-<ul>
-  <li><strong>iOS:</strong> the game asks for tracking permission once. You can change it any time in Settings → Privacy &amp; Security → Tracking.</li>
-  <li><strong>Android:</strong> you can reset or delete your advertising ID in Settings → Privacy (or Google) → Ads.</li>
-  <li><strong>EEA, UK, Switzerland:</strong> the game asks for your consent before personalising ads. You can change your choice with the <em>Privacy</em> (“Riêng tư”) button in the game’s Settings.</li>
-  <li>Rewarded ads are always optional: you never need to watch one to play.</li>
-  <li>Uninstall the game to delete on-device data. To delete your rank points on our server, contact us (section 7).</li>
-</ul>
-
-<h2>4. Retention</h2>
-<p>On-device data remains until you uninstall the game or use “Reset data” in Settings. Rank points are kept while the game is operating or until you ask us to delete them. Analytics and advertising data are retained by Google according to Google’s policies.</p>
-
-<h2>5. Children</h2>
-<p>The game is intended for users aged <strong>13 and over</strong> and is not directed at children under 13. We do not knowingly collect data from children under 13. If you believe a child under 13 has provided us data, please contact us and we will delete it.</p>
-
-<h2>6. Your rights</h2>
-<p>Depending on where you live (for example under the GDPR in Europe, or Decree 13/2023/ND-CP in Vietnam), you may have the right to access, correct or delete your data, withdraw consent, or object to processing. Send requests as described in section 7, including your in-game name. We will reply within 30 days.</p>
-
-<h2>7. Contact</h2>
-<p>Pham Doan Khang<br>Email: <a href="mailto:khangpdk2000@gmail.com">khangpdk2000@gmail.com</a></p>
-
-<h2>8. Changes</h2>
-<p>When the game adds features (for example Google/Apple sign-in or in-app purchases), we will update this page and the effective date at the top.</p>
-</section>
-
+  <a class="btn ghost back" href="index.html">← <span lang="en">Back to home</span><span lang="vi">Về trang chủ</span></a>
 </main>
+
+<footer>© 2026 Beast Brawl · Pham Doan Khang</footer>
+
 </body>
 </html>

@@ -1,15 +1,196 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beast Brawl</title>
-<style>body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0a1428;color:#f0e6d2;text-align:center;padding:80px 20px}a{color:#c8aa6e}</style>
+<meta name="title-en" content="Beast Brawl – Animal arena brawler">
+<meta name="title-vi" content="Bách Thú Loạn Đấu – Beast Brawl">
+<meta name="description" content="Beast Brawl: pick a beast, master its skills and battle real players. Android & iOS.">
+<meta property="og:title" content="Beast Brawl">
+<meta property="og:description" content="Pick a beast, master its skills and battle real players.">
+<meta property="og:image" content="img/map_garden.webp">
+<meta name="theme-color" content="#0a1428">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="lang.js"></script>
+<style>
+  /* ---------- màn đầu ---------- */
+  .hero {
+    position: relative; min-height: 100svh; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 90px 16px 60px;
+    background: url(img/map_garden.webp) center 30% / cover no-repeat;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(10, 20, 40, 0.15), rgba(10, 20, 40, 0.75) 70%),
+      linear-gradient(180deg, rgba(10, 20, 40, 0.35) 0%, rgba(10, 20, 40, 0) 30%, rgba(10, 20, 40, 0.92) 88%, var(--navy) 100%);
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 760px; }
+  .logo-vi { width: min(560px, 88vw); margin: 0 auto 6px; filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55)); animation: bob 4s ease-in-out infinite; }
+  .logo-en {
+    margin: 0 0 6px; font-weight: 900; line-height: 0.95; letter-spacing: 0.02em;
+    font-size: clamp(3.2em, 12vw, 6.4em);
+    color: #ffd76a;
+    -webkit-text-stroke: 3px #5a3410; paint-order: stroke fill;
+    text-shadow: 0 6px 0 #5a3410, 0 14px 30px rgba(0, 0, 0, 0.6);
+    animation: bob 4s ease-in-out infinite;
+  }
+  .logo-en b { display: block; color: #8be36b; -webkit-text-stroke-color: #1f4a14; text-shadow: 0 6px 0 #1f4a14, 0 14px 30px rgba(0, 0, 0, 0.6); }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  .tagline { font-size: clamp(1.1em, 2.6vw, 1.4em); font-weight: 800; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); margin: 14px 0 26px; }
+  .stores { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .soon { margin-top: 14px; color: var(--gold-hi); font-weight: 700; font-size: 0.9em; opacity: 0.85; text-shadow: 0 1px 6px #000; }
+  .hero-cast { position: absolute; z-index: 1; bottom: 0; width: clamp(150px, 22vw, 290px); filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5)); }
+  .hero-cast.l { left: max(-30px, 2vw); transform: rotate(-4deg); }
+  .hero-cast.r { right: max(-30px, 2vw); transform: scaleX(-1) rotate(-4deg); }
+  @media (max-width: 720px) { .hero-cast { opacity: 0.35; width: 140px; } }
+
+  /* ---------- 3 điểm nổi bật ---------- */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 34px; text-align: left; }
+  .feat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .feat .ic { font-size: 1.9em; line-height: 1; }
+  .feat h3 { margin: 10px 0 4px; color: var(--gold-hi); font-size: 1.15em; }
+  .feat p { margin: 0; color: var(--muted); font-size: 0.95em; }
+
+  /* ---------- dàn nhân vật ---------- */
+  .roster-bg { background: radial-gradient(ellipse at 50% 0%, #1b3560 0%, var(--navy) 70%); }
+  .roster { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; margin-top: 34px; }
+  .beast {
+    position: relative; border-radius: 18px; padding: 14px 8px 12px;
+    background: linear-gradient(180deg, rgba(200, 170, 110, 0.16), rgba(15, 31, 58, 0.9));
+    border: 1px solid var(--line); transition: transform 0.18s ease, border-color 0.18s;
+  }
+  .beast:hover { transform: translateY(-6px); border-color: var(--gold); }
+  .beast img { height: 120px; width: auto; margin: 0 auto 8px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+  .beast strong { display: block; color: var(--gold-hi); font-size: 1.05em; }
+  .beast em { font-style: normal; color: var(--teal); font-size: 0.8em; font-weight: 700; }
+
+  /* ---------- bản đồ ---------- */
+  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 34px; }
+  .map { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; }
+  .map img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .map:hover img { transform: scale(1.06); }
+  .map span {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 10px; text-align: left;
+    font-weight: 900; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  }
+
+  /* ---------- lời kêu gọi cuối ---------- */
+  .cta { background: linear-gradient(180deg, var(--navy), #13284a); }
+</style>
 </head>
 <body>
-<h1>Beast Brawl</h1>
-<p>Trò chơi đối kháng cho Android và iOS · A brawler game for Android and iOS</p>
-<p><a href="privacy.html">Chính sách quyền riêng tư / Privacy Policy</a></p>
-<p>Liên hệ / Contact: <a href="mailto:khangpdk2000@gmail.com">khangpdk2000@gmail.com</a></p>
+
+<header class="top">
+  <a class="brand" href="#"><img src="img/icon.png" alt="">Beast Brawl</a>
+  <nav>
+    <a href="#beasts"><span lang="en">Beasts</span><span lang="vi">Linh thú</span></a>
+    <a href="#maps"><span lang="en">Maps</span><span lang="vi">Bản đồ</span></a>
+    <a href="privacy.html"><span lang="en">Privacy</span><span lang="vi">Riêng tư</span></a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <img class="hero-cast l" src="img/hero_cat.webp" alt="">
+  <img class="hero-cast r" src="img/hero_fox.webp" alt="">
+  <div class="hero-inner">
+    <img class="logo-vi" lang="vi" src="img/logo_vi.webp" alt="Bách Thú Loạn Đấu">
+    <h1 class="logo-en" lang="en">BEAST<b>BRAWL</b></h1>
+    <p class="tagline">
+      <span lang="en">Pick a beast. Master its skills. Win the arena.</span>
+      <span lang="vi">Chọn linh thú. Làm chủ bộ chiêu. Thắng cả đấu trường.</span>
+    </p>
+    <div class="stores">
+      <a class="btn" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Zm11 8.5 2.5-2.5 3.4 1.9c.9.5.9 1.8 0 2.3l-3.4 1.9-2.5-2.5-1.2-1.1 1.2 0ZM5 1.6l10.3 5.8-2.2 2.2L5 1.6Zm0 20.8 8.1-8 2.2 2.2L5 22.4Z"/></svg>
+        <span><small>Google Play</small><span lang="en">Coming soon</span><span lang="vi">Sắp ra mắt</span></span>
+      </a>
+      <a class="btn ghost" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9C5.9 6.8 4.2 7.8 3.3 9.4c-1.9 3.2-.5 8 1.3 10.6.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8 2.3-1.3 3.2-2.6c1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.4ZM13.8 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5Z"/></svg>
+        <span><small>App Store</small><span lang="en">Coming soon</span><span lang="vi">Sắp ra mắt</span></span>
+      </a>
+    </div>
+    <p class="soon"><span lang="en">Free to play · Android &amp; iOS</span><span lang="vi">Miễn phí · Android &amp; iOS</span></p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="kicker"><span lang="en">The game</span><span lang="vi">Trò chơi</span></p>
+    <h2 class="title"><span lang="en">Fast, cute, chaotic</span><span lang="vi">Nhanh, dễ thương, loạn đả</span></h2>
+    <div class="features">
+      <div class="feat">
+        <div class="ic">⚔️</div>
+        <h3><span lang="en">Real-time battles</span><span lang="vi">Đấu thời gian thực</span></h3>
+        <p><span lang="en">Short 1v1 matches against real players or bots.</span><span lang="vi">Trận 1v1 ngắn gọn, đấu người thật hoặc đấu máy.</span></p>
+      </div>
+      <div class="feat">
+        <div class="ic">🐾</div>
+        <h3><span lang="en">Unique skill kits</span><span lang="vi">Bộ chiêu riêng</span></h3>
+        <p><span lang="en">Every beast has 3 skills and an ultimate that combo together.</span><span lang="vi">Mỗi linh thú có 3 chiêu và 1 chiêu cuối liên kết với nhau.</span></p>
+      </div>
+      <div class="feat">
+        <div class="ic">🗺️</div>
+        <h3><span lang="en">Living maps</span><span lang="vi">Bản đồ sống động</span></h3>
+        <p><span lang="en">Gardens, deserts and slippery ice, each with its own tricks.</span><span lang="vi">Vườn, sa mạc, mặt băng trơn, mỗi nơi một kiểu bẫy.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block roster-bg" id="beasts">
+  <div class="wrap">
+    <p class="kicker"><span lang="en">Roster</span><span lang="vi">Đội hình</span></p>
+    <h2 class="title"><span lang="en">Meet the beasts</span><span lang="vi">Gặp các linh thú</span></h2>
+    <div class="roster">
+      <div class="beast"><img src="img/hero_cat.webp" alt=""><strong><span lang="en">Cat</span><span lang="vi">Mèo</span></strong><em><span lang="en">Fire</span><span lang="vi">Lửa</span></em></div>
+      <div class="beast"><img src="img/hero_mouse.webp" alt=""><strong><span lang="en">Mouse</span><span lang="vi">Chuột</span></strong><em><span lang="en">Ninja</span><span lang="vi">Ninja</span></em></div>
+      <div class="beast"><img src="img/hero_corgi.webp" alt=""><strong>Corgi</strong><em><span lang="en">Thunder</span><span lang="vi">Sấm</span></em></div>
+      <div class="beast"><img src="img/hero_rabbit.webp" alt=""><strong><span lang="en">Rabbit</span><span lang="vi">Thỏ</span></strong><em><span lang="en">Burrows</span><span lang="vi">Đào hang</span></em></div>
+      <div class="beast"><img src="img/hero_turtle.webp" alt=""><strong><span lang="en">Turtle</span><span lang="vi">Rùa</span></strong><em><span lang="en">Tide</span><span lang="vi">Thuỷ triều</span></em></div>
+      <div class="beast"><img src="img/hero_fox.webp" alt=""><strong><span lang="en">Fox</span><span lang="vi">Cáo</span></strong><em><span lang="en">Lanterns</span><span lang="vi">Đèn hồ ly</span></em></div>
+      <div class="beast"><img src="img/hero_penguin.webp" alt=""><strong><span lang="en">Penguin</span><span lang="vi">Cánh Cụt</span></strong><em><span lang="en">Ice</span><span lang="vi">Băng</span></em></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="maps">
+  <div class="wrap">
+    <p class="kicker"><span lang="en">Arenas</span><span lang="vi">Đấu trường</span></p>
+    <h2 class="title"><span lang="en">Pick your battlefield</span><span lang="vi">Chọn chiến trường</span></h2>
+    <div class="maps">
+      <div class="map"><img src="img/map_garden.webp" alt="" loading="lazy"><span><span lang="en">Garden</span><span lang="vi">Sân vườn</span></span></div>
+      <div class="map"><img src="img/map_desert.webp" alt="" loading="lazy"><span><span lang="en">Desert</span><span lang="vi">Sa mạc</span></span></div>
+      <div class="map"><img src="img/map_icebridge.webp" alt="" loading="lazy"><span><span lang="en">Ice Bridge</span><span lang="vi">Cầu Băng</span></span></div>
+      <div class="map"><img src="img/map_forestlanes.webp" alt="" loading="lazy"><span><span lang="en">Ancient Forest</span><span lang="vi">Rừng Cổ Thạch</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block cta">
+  <div class="wrap">
+    <h2 class="title"><span lang="en">Ready to brawl?</span><span lang="vi">Sẵn sàng loạn đấu?</span></h2>
+    <p class="lead"><span lang="en">Coming soon to Google Play and the App Store.</span><span lang="vi">Sắp có trên Google Play và App Store.</span></p>
+  </div>
+</section>
+
+<footer>
+  <nav>
+    <a href="privacy.html"><span lang="en">Privacy Policy &amp; Terms</span><span lang="vi">Quyền riêng tư &amp; Điều khoản</span></a>
+    <a href="mailto:khangpdk2000@gmail.com"><span lang="en">Contact</span><span lang="vi">Liên hệ</span></a>
+  </nav>
+  © 2026 Beast Brawl · Pham Doan Khang
+</footer>
+
 </body>
 </html>
