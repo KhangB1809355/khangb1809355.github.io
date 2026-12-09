@@ -21,13 +21,13 @@
   .head .meta { color: var(--muted); font-size: 0.9em; margin: 0; }
 
   /* tóm tắt nhanh */
-  .glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: -10px 0 34px; }
+  .glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: -10px 0 34px; position: relative; z-index: 1; }
   .chip {
     background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px;
-    display: flex; gap: 12px; align-items: flex-start;
+    display: flex; gap: 12px; align-items: flex-start; line-height: 1.4;
   }
   .chip .ic { font-size: 1.5em; line-height: 1.1; }
-  .chip b { display: block; color: var(--gold-hi); }
+  .chip b { display: block; color: var(--gold-hi); margin-bottom: 3px; }
   .chip span.d { color: var(--muted); font-size: 0.9em; }
 
   /* các mục */
